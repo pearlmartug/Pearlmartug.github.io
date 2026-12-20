@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PearlMart – Buy, Sell & Advertise in Uganda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PearlMart is Uganda's marketplace for products, businesses, services and freelancers. Post for 2,000 UGX.">
+<style>
+:root{--bg:#f3f7fd;--card:#fff;--blue:#1d6fe8;--blue2:#5aa2ff;--dark:#0b4fc4;--txt:#0f1f3d;--mut:#5b6b88;--line:#dce6f4;--tag:#e6f0ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--blue);text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 1px 8px #0f1f3d14;z-index:5}
+.nav{display:flex;align-items:center;gap:8px;height:58px}.logo{font-weight:800;font-size:20px;color:var(--blue)}.sp{flex:1}
+.nav a.l{color:var(--txt);font-size:14px;display:none}@media(min-width:760px){.nav a.l{display:inline}}
+select,input,textarea{background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+select.lang{width:auto;padding:6px;font-size:13px}
+.btn{background:linear-gradient(135deg,var(--dark),#2f86f5);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap;box-shadow:0 4px 12px #1d6fe833}
+.btn.o{background:none;color:var(--blue);border:1px solid var(--blue);box-shadow:none}.btn.s{padding:6px 10px;font-size:13px}
+.hero{background:linear-gradient(135deg,#0b4fc4,#1d6fe8 55%,#5aa2ff);color:#fff;padding:52px 0 48px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0 0 10px}.hero h1 span{color:#bfe0ff}.hero p{color:#e3eeff;max-width:560px;margin:0 auto 20px}
+.search{display:flex;gap:8px;max-width:640px;margin:auto;flex-wrap:wrap;background:#fff;padding:8px;border-radius:14px;box-shadow:0 8px 24px #0b2a6b33}
+.search input{flex:2;min-width:170px}.search select{flex:1;min-width:120px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:-26px;position:relative;z-index:2}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px #0f1f3d12}
+.stats .box{padding:14px;text-align:center}.big{font-size:28px;font-weight:800;color:var(--blue)}.note{font-size:12px;color:var(--mut)}
+h2{font-size:24px;margin:36px 0 14px}h2 span{color:var(--blue)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;font-size:14px;box-shadow:0 2px 10px #0f1f3d12}
+.cat.on,.cat:hover{border-color:var(--blue)}.cat b{display:block;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0f1f3d12}
+.pic{height:120px;display:flex;align-items:center;justify-content:center;font-size:50px;background:linear-gradient(135deg,#e6f0ff,#c9dcfb)}
+.item .b{padding:12px}.item h3{margin:4px 0;font-size:16px}.pr{color:var(--blue);font-weight:700}.meta{color:var(--mut);font-size:12px;margin:4px 0 10px}
+.tag{display:inline-block;font-size:11px;background:var(--tag);color:var(--blue);padding:2px 8px;border-radius:99px}
+.steps,.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.n{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+.modal{position:fixed;inset:0;background:#0b1a3a99;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.on{display:flex}
+.panel{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.panel h3{margin:0 0 4px;color:var(--blue)}.panel label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:8px}.row>*{flex:1}.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1}
+.banner{background:#fff7d6;border-bottom:1px solid #f0dc8a;padding:8px 16px;text-align:center;font-size:14px;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:none;z-index:30;max-width:90%}
+.adm{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px;background:#fff}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.soc a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+</style>
+</head>
+<body>
+<div class="banner" id="banner">Please verify your email to post. Check your inbox (and spam). <a href="#" id="resend">Resend link</a> · <a href="#" id="recheck">I’ve verified</a></div>
+<header><div class="wrap nav">
+<div class="logo">◆ PearlMart</div><div class="sp"></div>
+<a class="l" href="#browse">Browse</a><a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#contact">Contact</a>
+<select class="lang" aria-label="Language"><option>English</option><option>Luganda</option><option>Swahili</option><option>Français</option></select>
+<span id="auth-out"><button class="btn o s" id="b-login">Log in</button></span>
+<span id="auth-in" style="display:none"><button class="btn o s" id="b-mine">My posts</button> <button class="btn o s" id="b-admin" style="display:none">Admin</button> <button class="btn o s" id="b-logout">Log out</button></span>
+<button class="btn s" id="b-post">+ Post · 2,000 UGX</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>Buy, sell &amp; advertise <span>anything</span> in Uganda</h1>
+<p>Products, businesses, services and freelancers, all in one place. Post for only 2,000 UGX.</p>
+<div class="search"><input id="q" placeholder="What are you looking for?"><select id="loc"><option value="">All Uganda</option></select></div>
+</div></section>
+
+<div class="wrap stats">
+<div class="box"><div class="big" id="st1">0</div><span class="note">Live listings</span></div>
+<div class="box"><div class="big" id="st2">0</div><span class="note">Categories</span></div>
+<div class="box"><div class="big" id="st3">0</div><span class="note">Locations</span></div>
+<div class="box"><div class="big">2,000</div><span class="note">UGX per post</span></div>
+</div>
+
+<main class="wrap">
+<h2 id="browse">Browse <span>categories</span></h2><div class="cats" id="cats"></div>
+<h2>Latest <span>listings</span></h2><div class="grid" id="grid"></div>
+
+<h2 id="how">How it <span>works</span></h2>
+<div class="steps">
+<div class="box"><div class="n">1</div><b>Sign up</b><p class="note">Create an account and verify your email.</p></div>
+<div class="box"><div class="n">2</div><b>Post your listing</b><p class="note">Add the title, price, location and your phone.</p></div>
+<div class="box"><div class="n">3</div><b>Pay 2,000 UGX</b><p class="note">Send by MTN or Airtel Mobile Money with your reference.</p></div>
+<div class="box"><div class="n">4</div><b>Go live</b><p class="note">We approve your post and buyers contact you directly.</p></div>
+</div>
+
+<h2 id="pricing"><span>Pricing</span></h2>
+<div class="price">
+<div class="box"><div class="big">2,000 UGX</div><b>Per listing</b><p class="note">One post in any category.</p></div>
+<div class="box"><div class="big">5%</div><b>Commission</b><p class="note">Only on sales completed through PearlMart checkout.</p></div>
+<div class="box"><div class="big">Featured</div><b>Boost your ad</b><p class="note">Appear at the top for more views. Coming soon.</p></div>
+</div>
+
+<h2 id="contact">Contact <span>us</span></h2>
+<div class="box"><p style="margin-top:0">Need help or want to advertise with us?</p>
+<div class="soc"><a href="https://wa.me/256732841173">WhatsApp +256 732 841 173</a><a href="mailto:pearlmaketuganda@gmail.com">pearlmaketuganda@gmail.com</a></div></div>
+</main>
+
+<footer><div class="wrap fgrid">
+<div><div class="logo">◆ PearlMart</div><p>Uganda’s home for buying, selling and advertising.</p></div>
+<div><b style="color:var(--txt)">Follow us</b><div class="soc"><a href="#">Facebook</a><a href="#">X</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div></div>
+<div><b style="color:var(--txt)">Company</b><p><a href="#">About</a> · <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Safety tips</a></p><p>© 2026 PearlMart</p></div>
+</div></footer>
+
+<div class="modal" id="m-auth"><div class="panel">
+<h3>Welcome to PearlMart</h3>
+<div class="tabs"><button class="btn s" id="t-in">Log in</button><button class="btn o s" id="t-up">Sign up</button></div>
+<div id="f-name" style="display:none"><label>Full name</label><input id="a-n"></div>
+<label>Email</label><input id="a-e" type="email" autocomplete="email">
+<label>Password (6+ characters)</label><input id="a-p" type="password" autocomplete="current-password">
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="a-go">Log in</button><button class="btn o" data-close>Cancel</button></div>
+<p class="note"><a href="#" id="a-reset">Forgot password?</a></p>
+</div></div>
+
+<div class="modal" id="m-post"><div class="panel">
+<h3>Post a listing</h3><div class="note">Fee: 2,000 UGX per post, paid after you submit.</div>
+<label>Title</label><input id="p-t" maxlength="100" placeholder="e.g. iPhone 13, 128GB">
+<div class="row"><div><label>Category</label><select id="p-c"></select></div><div><label>Price (UGX)</label><input id="p-p" type="number" min="0"></div></div>
+<div class="row"><div><label>Location</label><select id="p-l"></select></div><div><label>Phone / WhatsApp</label><input id="p-ph" placeholder="2567…"></div></div>
+<label>Description</label><textarea id="p-d" rows="3" maxlength="500"></textarea>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="p-go">Submit listing</button><button class="btn o" data-close>Cancel</button></div>
+</div></div>
+
+<div class="modal" id="m-info"><div class="panel"><h3 id="i-t"></h3><div id="i-b"></div><div style="margin-top:14px"><button class="btn" data-close>OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,where,onSnapshot,doc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyCHrQDLRL7dogB4CaG_CteTbn9jaCuNhl4",authDomain:"pearlmart-60746.firebaseapp.com",projectId:"pearlmart-60746",storageBucket:"pearlmart-60746.firebasestorage.app",messagingSenderId:"467498162786",appId:"1:467498162786:web:01ecdc882c973e36fd4f3b"};
+const ADMIN="pearlmaketuganda@gmail.com",PAY="+256 732 841 173";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const CATS=[["📱","Phones"],["🏠","Property"],["🚗","Vehicles"],["💼","Jobs"],["🧑‍💻","Freelancers"],["🛠️","Services"],["🏢","Businesses"],["👗","Fashion"],["🛋️","Home"],["📣","Advertising"]];
+const LOCS=["Kampala","Entebbe","Jinja","Mbarara","Gulu","Mbale","Fort Portal","Masaka","Lira","Arua"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n?"UGX "+Number(n).toLocaleString("en-US"):"Contact for price";
+let cat="",items=[],user=null,signup=false;
+
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",3000)}
+function openM(n){$("m-"+n).classList.add("on")}
+function closeM(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"))}
+function info(t,html){$("i-t").textContent=t;$("i-b").innerHTML=html;openM("info")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeM);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target==m)closeM()}));
+
+$("loc").innerHTML+=LOCS.map(l=>"<option>"+l+"</option>").join("");
+$("p-l").innerHTML=LOCS.map(l=>"<option>"+l+"</option>").join("");
+$("p-c").innerHTML=CATS.map(c=>"<option>"+c[1]+"</option>").join("");
+
+function render(){
+ const q=$("q").value.toLowerCase(),lo=$("loc").value;
+ const r=items.filter(i=>(!cat||i.category==cat)&&(!lo||i.location==lo)&&(!q||(i.title+" "+i.category+" "+(i.description||"")).toLowerCase().includes(q)));
+ $("grid").innerHTML=r.length?r.map(i=>{
+  const em=(CATS.find(c=>c[1]==i.category)||["📦"])[0],ph=String(i.phone||"").replace(/\D/g,"");
+  return '<div class="item"><div class="pic">'+em+'</div><div class="b"><span class="tag">'+esc(i.category)+'</span><h3>'+esc(i.title)+'</h3><div class="pr">'+fmt(i.price)+'</div><div class="meta">📍 '+esc(i.location)+'</div>'+(i.description?'<div class="note" style="margin-bottom:8px">'+esc(i.description)+'</div>':'')+(ph?'<a class="btn" style="display:block;text-align:center" href="https://wa.me/'+ph+'">WhatsApp seller</a>':'')+'</div></div>'}).join(""):'<p class="note">No listings yet. Be the first to post!</p>';
+ $("cats").innerHTML=CATS.map(c=>'<div class="cat'+(cat==c[1]?' on':'')+'" data-c="'+c[1]+'"><b>'+c[0]+'</b>'+c[1]+'</div>').join("");
+ document.querySelectorAll(".cat").forEach(e=>e.onclick=()=>{cat=cat==e.dataset.c?"":e.dataset.c;render()});
+ $("st1").textContent=items.length;$("st2").textContent=CATS.length;$("st3").textContent=new Set(items.map(i=>i.location)).size;
+}
+$("q").oninput=render;$("loc").onchange=render;
+
+onSnapshot(query(collection(db,"listings"),where("status","==","active")),s=>{
+ items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));render();
+},()=>{render();toast("Could not load listings. Check your connection.")});
+
+/* auth */
+function setMode(up){signup=up;$("f-name").style.display=up?"block":"none";$("a-go").textContent=up?"Create account":"Log in";$("t-in").className="btn s"+(up?" o":"");$("t-up").className="btn s"+(up?"":" o");$("a-p").autocomplete=up?"new-password":"current-password"}
+$("t-in").onclick=()=>setMode(false);$("t-up").onclick=()=>setMode(true);
+$("b-login").onclick=()=>{setMode(false);openM("auth")};
+$("b-logout").onclick=()=>signOut(auth);
+function msg(e){const c=e.code||"";if(c.includes("email-already"))return"That email is already registered. Try logging in.";if(c.includes("weak"))return"Password must be at least 6 characters.";if(c.includes("invalid-email"))return"Enter a valid email.";if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))return"Wrong email or password.";if(c.includes("too-many"))return"Too many attempts. Try again later.";return"Something went wrong. Try again."}
+$("a-go").onclick=async()=>{
+ const e=$("a-e").value.trim(),p=$("a-p").value;if(!e||!p){toast("Enter email and password");return}
+ try{
+  if(signup){const c=await createUserWithEmailAndPassword(auth,e,p);const n=$("a-n").value.trim();if(n)await updateProfile(c.user,{displayName:n});await sendEmailVerification(c.user);closeM();info("Check your email","<p>We sent a verification link to <b>"+esc(e)+"</b>. Open it, then come back and tap “I’ve verified”.</p>")}
+  else{await signInWithEmailAndPassword(auth,e,p);closeM();toast("Welcome back!")}
+ }catch(x){toast(msg(x))}
+};
+$("a-reset").onclick=async ev=>{ev.preventDefault();const e=$("a-e").value.trim();if(!e){toast("Type your email first");return}try{await sendPasswordResetEmail(auth,e);toast("Password reset email sent")}catch(x){toast(msg(x))}};
+$("resend").onclick=async ev=>{ev.preventDefault();try{await sendEmailVerification(user);toast("Verification email sent")}catch(x){toast("Please wait a minute and try again")}};
+$("recheck").onclick=async ev=>{ev.preventDefault();if(!user)return;await user.reload();await user.getIdToken(true);paint();toast(user.emailVerified?"Email verified!":"Not verified yet")};
+
+function paint(){
+ const v=user&&user.emailVerified;
+ $("auth-out").style.display=user?"none":"inline";$("auth-in").style.display=user?"inline":"none";
+ $("banner").style.display=user&&!v?"block":"none";
+ $("b-admin").style.display=v&&user.email==ADMIN?"inline-block":"none";
+}
+onAuthStateChanged(auth,async u=>{user=u;if(u){try{await u.reload();await u.getIdToken(true)}catch(e){}}paint()});
+
+/* posting */
+$("b-post").onclick=()=>{if(!user){setMode(true);openM("auth");toast("Sign up to post");return}if(!user.emailVerified){toast("Verify your email first");return}openM("post")};
+$("p-go").onclick=async()=>{
+ const t=$("p-t").value.trim(),ph=$("p-ph").value.replace(/\D/g,"");
+ if(!t){toast("Please add a title");return}if(ph.length<9){toast("Add a valid phone number");return}
+ try{
+  const r=await addDoc(collection(db,"listings"),{title:t,category:$("p-c").value,price:Math.max(0,+$("p-p").value||0),location:$("p-l").value,phone:ph,description:$("p-d").value.trim().slice(0,500),uid:user.uid,status:"pending",createdAt:serverTimestamp()});
+  closeM();["p-t","p-p","p-ph","p-d"].forEach(i=>$(i).value="");
+  info("Listing submitted ✅","<p>To make it live, send <b>2,000 UGX</b> by MTN or Airtel Mobile Money to <b>"+PAY+"</b>.</p><p>Use this reference: <b>"+r.id.slice(0,6).toUpperCase()+"</b></p><p class='note'>We approve your listing as soon as the payment arrives.</p>");
+ }catch(x){toast("Could not submit. Try again.")}
+};
+
+/* my posts */
+let unMine=null;
+$("b-mine").onclick=()=>{
+ openM("info");$("i-t").textContent="My posts";$("i-b").innerHTML="Loading…";
+ if(unMine)unMine();
+ unMine=onSnapshot(query(collection(db,"listings"),where("uid","==",user.uid)),s=>{
+  if(!$("m-info").classList.contains("on")){unMine();unMine=null;return}
+  $("i-b").innerHTML=s.docs.length?s.docs.map(d=>{const x=d.data();return '<div class="adm"><b>'+esc(x.title)+'</b><br><span class="note">Ref '+d.id.slice(0,6).toUpperCase()+' · '+(x.status=="active"?"✅ Live":"⏳ Awaiting payment approval")+'</span> <button class="btn o s" data-del="'+d.id+'">Delete</button></div>'}).join(""):"<p class='note'>You have no posts yet.</p>";
+  $("i-b").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this listing?"))deleteDoc(doc(db,"listings",b.dataset.del))});
+ });
+};
+
+/* admin */
+let unAdm=null;
+$("b-admin").onclick=()=>{
+ openM("info");$("i-t").textContent="Pending listings";$("i-b").innerHTML="Loading…";
+ if(unAdm)unAdm();
+ unAdm=onSnapshot(query(collection(db,"listings"),where("status","==","pending")),s=>{
+  if(!$("m-info").classList.contains("on")){unAdm();unAdm=null;return}
+  $("i-b").innerHTML=s.docs.length?s.docs.map(d=>{const x=d.data();return '<div class="adm"><b>'+esc(x.title)+'</b> · '+fmt(x.price)+'<br><span class="note">Ref '+d.id.slice(0,6).toUpperCase()+' · '+esc(x.category)+' · '+esc(x.location)+' · '+esc(x.phone)+'</span><br><button class="btn s" data-ok="'+d.id+'">Approve (paid)</button> <button class="btn o s" data-no="'+d.id+'">Reject</button></div>'}).join(""):"<p class='note'>Nothing waiting.</p>";
+  $("i-b").querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>updateDoc(doc(db,"listings",b.dataset.ok),{status:"active"}));
+  $("i-b").querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>deleteDoc(doc(db,"listings",b.dataset.no)));
+ });
+};
+render();
+</script>
+</body>
+</html>
